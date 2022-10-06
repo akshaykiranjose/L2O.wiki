@@ -4,7 +4,7 @@ Despite all the above, the implementations takes quite a novel route.
 
 This figure in the paper does a good job of lending credence to the idea of how a picture is worth a thousand words. 
 
-<img src = "https://github.com/akshaykiranjose/L2O/blob/master/figures/l20%20comp%20graph.JPG", height = "200", width = "350">
+<img src = "https://github.com/akshaykiranjose/L2O/blob/master/figures/l20%20comp%20graph.JPG" height = "350" width = "850">
 
 
 
