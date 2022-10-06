@@ -11,4 +11,6 @@ Now there are a plethora of optimization techniques that guarantee convergence i
 
 These, as a matter of fact is what an RNNCell does, generally speaking; so does the LSTMCell and GRUCell.
 
-Take a look for yourselves
+## Take a look for yourselves
+
+<img src="https://github.com/akshaykiranjose/L2O/blob/master/figures/rnn_step_forward.png" width="600" height="300" />
