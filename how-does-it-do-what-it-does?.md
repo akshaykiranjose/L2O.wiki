@@ -14,3 +14,55 @@ These, as a matter of fact is what an RNNCell does, generally speaking; so does 
 ## Take a look for yourselves
 
 <img src="https://github.com/akshaykiranjose/L2O/blob/master/figures/rnn_step_forward.png" width="600" height="300" />
+
+
+## Architecture of the model
+
+In tensorflow 2.9 
+
+```python
+
+class LSTMOpt(Model):
+    
+    """
+    The optimizer defined here matches the one in the paper to the best of my interpretation.
+    """
+    
+    def __init__(self, **kwargs):
+        
+        super(LSTMOpt, self).__init__(**kwargs)
+        self.lstm1 = LSTM(20, 
+                          return_state=True, 
+                          return_sequences=True)
+        
+        self.lstm2 = LSTM(20, 
+                          return_state=True)
+        
+        self.dense1 = Dense(1, 
+                            name='1 dimensional update')
+    
+        
+    def call(self, gradients, states):
+        
+        if states == None:
+            h1,c1,h2,c2 = tf.zeros([10,20]), tf.zeros([10,20]), tf.zeros([10,20]), tf.zeros([10,20])
+        else:
+            h1,c1,h2,c2 = states
+            
+        if gradients == None:
+            gradients = tf.zeros([10,1,1])
+        else:
+            gradients = tf.reshape(gradients, [10,1,1])
+        
+        seq, h1, c1 = self.lstm1(gradients, initial_state = [h1, c1])
+        seq, h2,c2 = self.lstm2(seq, initial_state = [h2,c2])
+        update = self.dense1(seq)
+                        
+        states = [h1, c1, h2, c2]
+                      
+        return update, states
+    
+lstm = LSTMOpt()
+```
+
+it does look something like this
