@@ -2,7 +2,7 @@
 
 Think of any optimizer you use in learning frameworks or general mathematical optimization as a black-box that takes in a quantity, (usually the gradient) and churns out a direction for you to nudge the optimization variables along, in the loss landscape; usually to get a better value of loss.
 
-Now there are a plethora of optimization techniques that guarantee convergence in a finite steps using fancy and convoluted math. Then there are heuristics like this learned optimizer, that somehow performs gradient descent which is not made to do so but rather learns to do so. 
+Now there are a plethora of optimization techniques that guarantee convergence in finite steps using fancy and convoluted math. Then there are heuristics like this learned optimizer, that somehow performs gradient descent; not made to do so but rather learns to do so. 
 
 *  take in the gradient
 *  update the internal states
